@@ -25,10 +25,11 @@ const studentDetails=[{id:"name",name:"name",placeholder:"name",type:"text"},
             document.getElementById("stdform").innerHTML=str;
 
             const form =document.getElementById("stdform");
+
             form.addEventListener("submit",(e)=>{
                 e.preventDefault();
 
-            });
+            
 
             const student={};
             studentDetails.forEach(field=>{
@@ -37,9 +38,11 @@ const studentDetails=[{id:"name",name:"name",placeholder:"name",type:"text"},
                }
             });
             const existing=JSON.parse(localStorage.getItem("students")) || [];
-            existing.push(students);
+            existing.push(student);
             localStorage.setItem("students",JSON.stringify(existing));
-            window.location.href="/html/index.html"
-           }     
+            window.location.href="/html/index.html";
+            });    
+        }
+         
            
            setInput()

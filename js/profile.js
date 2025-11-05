@@ -1,39 +1,22 @@
-const studentDetails = [
-    { id: "name", name: "name", placeholder: "name", type: "text" },
-    { id: "age", name: "age", placeholder: "name", type: "number" },
-    { id: "email", name: "email", placeholder: "name", type: "type" },
-    { id: "dob", name: "dob", placeholder: "name", type: "type" },
-    { id: "address", name: "address", placeholder: "name", type: "type" },
-    { id: "submit", name: "submit", placeholder: "submit", type: "submit" }
+const student = JSON.parse(localStorage.getItem("selectedStudent"));
+const container = document.getElementById("stdDetails");
+if (student) {
+    container.innerHTML = `
+     <h3>${student.name}</h3
+    <p>Age:${student.age}</p>
+    <p>Email:${student.email}</p>
+     <p>Address:${student.address}</p>
+     <button onclick="goBack()>Go Back</button>`
+}
 
-];
+else{
+    container.innerHTML=`
+    <p>No students enrolled</p>
+    <button onclick="goBack()">Go Back</button>`
+}
 
-
-
-
-
-function clssInput() {
-
-    const form = document.getElementById("form");
-
-    let str = '';
-
-    studentDetails.forEach(field => {
-
-        if (field.type === 'submit') {
-            str += `<button class="submtBtn">submit</button>`
-        }
-        else {
-            ` <div>
-             <label id="${id}">${field.name}</label>
-             <input type=${field.type} name=${field.name} placeholder=${field.placeholder} id=${field.id} required>
-            </div>`
-        }
-
-        form.innerHTML=str;
-    }
-)};
-
-
-window.location.href="display.html"
-clssInput()
+function goBack(){
+    window.location.href="/html/index.html"
+    
+    
+}
